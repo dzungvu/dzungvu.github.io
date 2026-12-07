@@ -66,7 +66,8 @@
   function initScroll() {
     var nav = document.getElementById('nav');
     var toTop = document.getElementById('to-top');
-    var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
+    // Only in-page links take part in scroll-spy; page links such as "cv/" do not.
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a[href^="#"]'));
     var sections = links
       .map(function (link) { return document.querySelector(link.getAttribute('href')); })
       .filter(Boolean);

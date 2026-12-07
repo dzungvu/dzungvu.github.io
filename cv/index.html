@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vũ Thế Dũng — Android Team Lead · CV</title>
+  <meta name="description"
+    content="CV of Vũ Thế Dũng, Android Team Lead at FPT Play in Ho Chi Minh City. Kotlin, Jetpack Compose, Android TV and AI-assisted development.">
+  <!-- Kept out of search results until the CV is approved. -->
+  <meta name="robots" content="noindex">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="cv.css">
+  <link rel="stylesheet" href="cv-print.css" media="print">
+</head>
+
+<!--
+  This page is the single source of the CV.
+  Screen: two columns (aside + main). Print: cv-print.css flattens both columns
+  into one A4 column and reorders the sections; scripts/build-cv.py prints it to
+  files/vu_the_dung_cv.pdf.
+-->
+
+<body>
+  <div class="sheet">
+    <aside class="aside">
+      <div class="aside__inner">
+        <header class="identity" id="identity">
+          <h1 class="identity__name">Vũ Thế Dũng</h1>
+          <p class="identity__role">Android Team Lead</p>
+          <p class="identity__place">Ho Chi Minh City, Vietnam</p>
+
+          <ul class="contacts">
+            <li><span class="contacts__label">Email</span>
+              <a href="mailto:dzungvucs@gmail.com">dzungvucs@gmail.com</a></li>
+            <li><span class="contacts__label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/dzungvucs" target="_blank" rel="noopener">linkedin.com/in/dzungvucs</a></li>
+            <li><span class="contacts__label">GitHub</span>
+              <a href="https://github.com/dzungvu" target="_blank" rel="noopener">github.com/dzungvu</a></li>
+            <li><span class="contacts__label">Website</span>
+              <a href="https://dzungvu.github.io/" target="_blank" rel="noopener">dzungvu.github.io</a></li>
+            <li class="contacts__item--labeled"><span class="contacts__label">WhatsApp</span>
+              <a href="https://wa.me/qr/Y6XLHH66TCKGJ1" target="_blank" rel="noopener">Thế Dũng</a></li>
+          </ul>
+
+          <div class="actions">
+            <a class="btn" href="../files/vu_the_dung_cv.pdf" id="cv-download" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 19h16" /></svg>
+              Download PDF
+            </a>
+            <a class="link-quiet" href="../">Portfolio ↗</a>
+          </div>
+        </header>
+
+        <section class="block block--skills" id="skills" aria-labelledby="skills-title">
+          <h2 class="block__title" id="skills-title">Skills</h2>
+          <dl class="skills">
+            <div class="skills__group">
+              <dt>Languages</dt>
+              <dd>
+                <ul class="tags">
+                  <li>Kotlin</li><li>Java</li><li>Dart (Flutter)</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="skills__group">
+              <dt>Android</dt>
+              <dd>
+                <ul class="tags">
+                  <li>Jetpack Compose</li><li>XML views</li><li>Coroutines &amp; Flow</li><li>Hilt</li>
+                  <li>Room</li><li>Retrofit / OkHttp</li><li>ExoPlayer</li><li>Navigation</li>
+                  <li>Android TV</li><li>BLE</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="skills__group">
+              <dt>Architecture &amp; tooling</dt>
+              <dd>
+                <ul class="tags">
+                  <li>MVVM</li><li>MVI</li><li>MVP</li><li>RxJava / RxKotlin</li><li>REST / SOAP</li>
+                  <li>Firebase (FCM, Crashlytics, Firestore)</li><li>Play Console &amp; Billing</li>
+                  <li>Git</li><li>Jenkins</li><li>Jira</li><li>Proxyman</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="skills__group">
+              <dt>AI-assisted development</dt>
+              <dd>
+                <ul class="tags">
+                  <li>Claude</li><li>Codex</li><li>Model Context Protocol (MCP)</li><li>Custom skills</li>
+                  <li>AI agents (OpenClaw, Hermes)</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="block block--education" id="education" aria-labelledby="education-title">
+          <h2 class="block__title" id="education-title">Education</h2>
+          <div class="entry">
+            <div class="entry__head">
+              <h3 class="entry__title">University of Information Technology (UIT)</h3>
+              <p class="entry__date">Aug 2014 – Dec 2018</p>
+            </div>
+            <p class="entry__sub">B.Sc. Computer Science — Honor Program · GPA 8.08 / 10</p>
+            <p class="entry__note">Thesis: an Android app and its backend system.</p>
+          </div>
+        </section>
+
+        <section class="block block--awards" id="awards" aria-labelledby="awards-title">
+          <h2 class="block__title" id="awards-title">Awards</h2>
+          <ul class="awards">
+            <li>
+              <span class="awards__name">Excellent Individual of the Year</span>
+              <span class="awards__org">FPT Play</span>
+              <span class="awards__year">2025</span>
+            </li>
+            <li>
+              <span class="awards__name">GenAI Hackathon, 2nd Place</span>
+              <span class="awards__org">FPT Play</span>
+              <span class="awards__year">2024</span>
+              <span class="awards__note">AI that detects products in a video (e.g. a handbag) and shows a matching ad at that moment.</span>
+            </li>
+            <li>
+              <span class="awards__name">Excellent Individual of the Year</span>
+              <span class="awards__org">FPT Play</span>
+              <span class="awards__year">2023</span>
+            </li>
+            <li>
+              <span class="awards__name">Outstanding Foxer</span>
+              <span class="awards__org">FPT Telecom</span>
+              <span class="awards__year">Q1 2022</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <section class="block block--summary" id="summary" aria-labelledby="summary-title">
+        <h2 class="block__title" id="summary-title">Summary</h2>
+        <p class="summary">
+          Android Team Lead with <span data-since="2017-07">9</span>+ years building mobile apps, the last
+          <span data-since="2021-10">5</span>+ leading the Android team behind <b>FPT Play</b>, a TV and film
+          streaming app for phones and Android TV. I work in Kotlin and Jetpack Compose, keep releases stable
+          (99.2–99.5% crash-free users) and have brought AI-assisted workflows into how my team plans, builds
+          and reviews code.
+        </p>
+      </section>
+
+      <section class="block block--experience" id="experience" aria-labelledby="experience-title">
+        <h2 class="block__title" id="experience-title">Experience</h2>
+
+        <article class="role">
+          <div class="role__head">
+            <h3 class="role__title">Android Team Lead <span class="role__at">· FPT Play</span></h3>
+            <p class="role__date">Oct 2021 – Present</p>
+          </div>
+          <p class="role__org">FPT Television Company · Ho Chi Minh City</p>
+          <ul class="role__points">
+            <li>Lead a team of <b>10 Android engineers</b>: plan sprint scope, assign work, review code and set
+              technical direction for the FPT Play app.</li>
+            <li>Led the migration of the app's UI from XML views to <b>Jetpack Compose</b>.</li>
+            <li>Led delivery of most product features on mobile and <b>Android TV</b>, working with Product, Design,
+              Backend and QA on a 6-week release cycle.</li>
+            <li>Kept the app at <b>99.2–99.5% crash-free users</b> across releases.</li>
+            <li>Brought AI-assisted workflows into planning, coding, debugging and code review, cutting development
+              time by an estimated <b>~30%</b>.</li>
+            <li>Mentored new engineers through onboarding and code review.</li>
+          </ul>
+          <p class="role__stack"><span>Stack</span> Kotlin · Jetpack Compose · MVVM + MVI · Coroutines · Flow ·
+            Retrofit · Hilt · Room · ExoPlayer · Navigation · CleverTap · Firebase</p>
+          <p class="role__links">
+            <a href="https://play.google.com/store/apps/details?id=com.fplay.activity" target="_blank" rel="noopener">FPT Play on Google Play ↗</a>
+          </p>
+        </article>
+
+        <article class="role">
+          <div class="role__head">
+            <h3 class="role__title">Android Developer <span class="role__at">· FPT Telecom</span></h3>
+            <p class="role__date">May 2019 – Sep 2021</p>
+          </div>
+          <p class="role__org">Ho Chi Minh City</p>
+          <ul class="role__points">
+            <li><b>FPT TV Remote</b> (team of 5): built the connection between the phone and the FPT IPTV box that
+              turns a phone into a smart remote.</li>
+            <li><b>FPlayer</b> (team of 3): built features and documentation for an in-house media player library
+              on top of ExoPlayer (video, audio, subtitles), used by internal apps.</li>
+          </ul>
+          <p class="role__stack"><span>Stack</span> Kotlin · MVVM · Coroutines · Flow · RxKotlin · Socket · Hilt ·
+            Retrofit · ExoPlayer</p>
+          <p class="role__links">
+            <a href="https://play.google.com/store/apps/details?id=vn.fpt.truyenhinh.rca" target="_blank" rel="noopener">FPT TV Remote on Google Play ↗</a>
+          </p>
+        </article>
+
+        <article class="role">
+          <div class="role__head">
+            <h3 class="role__title">Android / iOS Developer <span class="role__at">· ISB Vietnam</span></h3>
+            <p class="role__date">May 2018 – Apr 2019</p>
+          </div>
+          <p class="role__org">Ho Chi Minh City</p>
+          <ul class="role__points">
+            <li><b>7Pay</b> (team of 15+): built the Android and iOS UI of a banking and payment app for the
+              Japanese market, from specs by the team in Japan.</li>
+          </ul>
+          <p class="role__stack"><span>Stack</span> Java · MVP · RxJava · Retrofit</p>
+        </article>
+
+        <article class="role">
+          <div class="role__head">
+            <h3 class="role__title">Android Developer Intern <span class="role__at">· STYL Solutions</span></h3>
+            <p class="role__date">Jul 2017 – Nov 2017</p>
+          </div>
+          <p class="role__org">STYL Solutions Pte. Ltd.</p>
+          <ul class="role__points">
+            <li><b>Smart Buddy</b> (team of 4): built the UI, app logic and the Bluetooth Low Energy connection to a
+              kids' smartwatch for an app that helps parents track health, location and spending.</li>
+          </ul>
+          <p class="role__stack"><span>Stack</span> Java · MVC · RxJava · Retrofit · Realm · BLE · Google services</p>
+        </article>
+      </section>
+
+      <section class="block block--writing" id="writing" aria-labelledby="writing-title">
+        <h2 class="block__title" id="writing-title">Writing</h2>
+        <p class="writing__intro">
+          Articles on Android, tooling and AI at
+          <a href="https://dzungvu.medium.com" target="_blank" rel="noopener">dzungvu.medium.com</a>.
+        </p>
+        <ul class="posts">
+          <li>
+            <a href="https://dzungvu.medium.com/say-goodbye-to-port-forwarding-why-tailscale-is-the-future-of-home-networking-5034f1e207d2"
+              target="_blank" rel="noopener">Say Goodbye to Port Forwarding: Why Tailscale is the Future of Home Networking</a>
+            <time datetime="2026-03">Mar 2026</time>
+          </li>
+          <li>
+            <a href="https://dzungvu.medium.com/openclaw-with-free-local-web-search-searxng-db52348b7d34"
+              target="_blank" rel="noopener">OpenClaw with free local web search — SearXNG</a>
+            <time datetime="2026-03">Mar 2026</time>
+          </li>
+          <li>
+            <a href="https://dzungvu.medium.com/android-development-make-bundletool-portable-cf5801c4886a"
+              target="_blank" rel="noopener">Make Bundletool Portable</a>
+            <time datetime="2023-06">Jun 2023</time>
+          </li>
+          <li>
+            <a href="https://dzungvu.medium.com/android-development-how-to-build-ffmpeg-extension-for-integrating-into-exoplayer-5fe6a771ea89"
+              target="_blank" rel="noopener">How to build the FFmpeg extension for ExoPlayer</a>
+            <time datetime="2021-08">Aug 2021</time>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    /* Expose the aside's height so its sticky offset can keep its end in view. */
+    (function () {
+      var inner = document.querySelector('.aside__inner');
+      if (!inner || !window.ResizeObserver) return;
+      new ResizeObserver(function () {
+        inner.style.setProperty('--aside-h', inner.offsetHeight + 'px');
+      }).observe(inner);
+    })();
+
+    /* Whole years since a "YYYY-MM" start date, so the summary never goes stale. */
+    (function () {
+      var now = new Date();
+      document.querySelectorAll('[data-since]').forEach(function (el) {
+        var parts = el.dataset.since.split('-');
+        var months = (now.getFullYear() - +parts[0]) * 12 + (now.getMonth() + 1 - +parts[1]);
+        el.textContent = Math.floor(months / 12);
+      });
+    })();
+  </script>
+
+  <!-- Google tag (gtag.js), same property as the portfolio. Skipped for file://
+       so building the PDF locally does not count as a visit. -->
+  <script>
+    (function () {
+      if (location.protocol === 'file:') return;
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-M6Y3CFXDEG';
+      document.head.appendChild(tag);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-M6Y3CFXDEG');
+      document.getElementById('cv-download').addEventListener('click', function () {
+        gtag('event', 'download', { event_category: 'cv_page', event_label: 'cv' });
+      });
+    })();
+  </script>
+</body>
+
+</html>

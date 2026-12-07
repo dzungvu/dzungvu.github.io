@@ -1,0 +1,340 @@
+/*
+ * Web CV — screen layout. Light paper, Inter, one cobalt accent.
+ * Two columns from 960px: a sticky aside (identity, skills, education, awards)
+ * and the main column (summary, experience, writing). Print rules live in
+ * cv-print.css.
+ */
+
+:root {
+  --bg: #eef0f3;
+  --paper: #ffffff;
+  --aside: #f7f8fa;
+  --line: #e3e6eb;
+  --text: #16181d;
+  --text-2: #4a505c;
+  --meta: #6b7180;
+  /* Cobalt shared with portfolio v3: #1f5eff for fills, a darker tone for text on white. */
+  --accent: #1f5eff;
+  --accent-text: #1a4fd6;
+  --accent-soft: #eaf0ff;
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --aside-w: 340px;
+  --pad: clamp(20px, 4vw, 48px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 15px/1.6 var(--font);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+b { font-weight: 600; }
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration: underline; }
+a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* --- Sheet ----------------------------------------------------------------- */
+.sheet {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: var(--paper);
+}
+
+/* Below 960px (and in print) the two columns dissolve into one ordered list of
+   blocks, so Experience comes right after the summary instead of after the
+   whole aside. */
+@media (max-width: 959.98px) {
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    padding: var(--pad);
+  }
+  .aside,
+  .aside__inner,
+  .main { display: contents; }
+
+  .identity {
+    order: 1;
+    margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0;
+    padding: var(--pad);
+    background: var(--aside);
+    border-bottom: 1px solid var(--line);
+  }
+  .block--summary { order: 2; margin-top: 28px; }
+  .block--experience { order: 3; }
+  .block--skills { order: 4; }
+  .block--awards { order: 5; }
+  .block--education { order: 6; }
+  .block--writing { order: 7; }
+}
+
+@media (min-width: 960px) {
+  body { padding: 40px 24px; }
+  .sheet {
+    display: grid;
+    grid-template-columns: var(--aside-w) 1fr;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 32px -12px rgba(16, 24, 40, .12);
+  }
+  .aside {
+    background: var(--aside);
+    border-right: 1px solid var(--line);
+    border-radius: 6px 0 0 6px;
+  }
+  /* Sticky column. When it is taller than the window it scrolls with the page
+     until its end is in view, then stays: --aside-h is set by the page script. */
+  .aside__inner {
+    position: sticky;
+    top: min(0px, calc(100vh - var(--aside-h, 0px)));
+    padding: 44px 32px;
+  }
+  .main { padding: 44px 48px 52px; }
+}
+
+/* --- Identity ------------------------------------------------------------- */
+.identity__name {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.identity__role {
+  margin-top: 6px;
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 16px;
+}
+.identity__place { color: var(--meta); font-size: 14px; }
+
+.contacts {
+  margin-top: 22px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.contacts li {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+.contacts__label {
+  color: var(--meta);
+  font-size: 12px;
+  font-weight: 500;
+}
+.contacts a { color: var(--text); overflow-wrap: anywhere; }
+.contacts a:hover { color: var(--accent-text); }
+
+.actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color .15s ease;
+}
+.btn:hover { background: #1a50d9; text-decoration: none; }
+.btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.link-quiet { color: var(--text-2); font-size: 14px; font-weight: 500; }
+
+/* --- Blocks --------------------------------------------------------------- */
+.block { margin-top: 36px; }
+@media (min-width: 960px) {
+  .main > .block:first-child { margin-top: 0; }
+}
+
+.block__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.block__title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* Skills */
+.skills { display: grid; gap: 16px; }
+.skills dt {
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tags li {
+  padding: 2px 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* Education (generic entry) */
+.entry__title { font-size: 14.5px; font-weight: 600; line-height: 1.4; }
+.entry__date,
+.entry__sub,
+.entry__note { font-size: 13.5px; color: var(--text-2); }
+.entry__date { color: var(--meta); }
+.entry__sub { margin-top: 4px; }
+
+/* Awards */
+.awards { display: grid; gap: 12px; }
+.awards li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.awards__name { font-weight: 600; }
+.awards__year {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--accent-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.awards__org { color: var(--meta); grid-column: 1; }
+.awards__note { grid-column: 1 / -1; color: var(--text-2); margin-top: 2px; }
+
+/* --- Main ----------------------------------------------------------------- */
+.summary {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--text);
+  max-width: 64ch;
+}
+.summary b { color: var(--text); }
+
+.role { padding: 4px 0 24px; }
+.role + .role { padding-top: 24px; border-top: 1px solid var(--line); }
+.role__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 16px;
+}
+.role__title { font-size: 17px; font-weight: 600; line-height: 1.4; }
+.role__at { color: var(--accent-text); }
+.role__date {
+  color: var(--meta);
+  font-size: 13.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.role__org { color: var(--meta); font-size: 13.5px; }
+
+.role__points {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+  color: var(--text-2);
+}
+.role__points li { padding-left: 18px; }
+/* In-flow marker (no positioning) so PDF text extraction keeps reading order. */
+.role__points li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 2px;
+  margin: 0 10px 0 -16px;
+  vertical-align: .3em;
+  background: var(--accent);
+}
+.role__points b { color: var(--text); }
+
+.role__stack {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--meta);
+}
+.role__stack span {
+  margin-right: 6px;
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.role__links { margin-top: 6px; font-size: 13.5px; font-weight: 500; }
+
+/* Writing */
+.writing__intro { color: var(--text-2); }
+.posts { margin-top: 12px; }
+.posts li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.posts li:last-child { border-bottom: 1px solid var(--line); }
+.posts a { color: var(--text); font-weight: 500; }
+.posts a:hover { color: var(--accent-text); }
+.posts time {
+  flex: none;
+  color: var(--meta);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  body { font-size: 14.5px; }
+  .identity__name { font-size: 26px; }
+  .posts li { flex-direction: column; gap: 2px; }
+}

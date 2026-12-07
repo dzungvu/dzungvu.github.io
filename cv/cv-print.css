@@ -1,0 +1,162 @@
+/*
+ * PDF layout: one A4 column, ATS-friendly, at most two pages.
+ * Loaded with media="print" on top of cv.css. scripts/build-cv.py prints the
+ * page with Chrome to files/vu_the_dung_cv.pdf.
+ */
+
+@page {
+  size: A4;
+  margin: 13mm 15mm 12mm;
+}
+
+html,
+body {
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  padding: 0;
+  font-size: 9.6pt;
+  line-height: 1.45;
+}
+
+/* --- Flatten the columns into one ordered column ------------------------- */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.aside,
+.aside__inner,
+.main { display: contents; }
+
+.identity { order: 1; }
+.block--summary { order: 2; }
+.block--experience { order: 3; }
+.block--skills { order: 4; }
+.block--awards { order: 5; }
+.block--education { order: 6; }
+.block--writing { order: 7; }
+
+/* Screen-only bits */
+.actions,
+.role__links,
+.posts { display: none; }
+
+/* --- Identity ------------------------------------------------------------- */
+/* Name, role and place on the left; contacts stacked on the right. */
+.identity {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 16pt;
+  align-items: end;
+  margin: 0;
+  padding: 0 0 9pt;
+  background: none;
+  border-bottom: 1.2pt solid var(--accent);
+}
+.identity > :not(.contacts) { grid-column: 1; }
+.identity__name { font-size: 21pt; letter-spacing: -.01em; }
+.identity__role { margin-top: 1pt; font-size: 11.5pt; }
+.identity__place { font-size: 9.2pt; }
+
+.contacts {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin: 0;
+  gap: 0;
+  font-size: 8.9pt;
+  line-height: 1.45;
+  text-align: right;
+}
+.contacts li { display: block; }
+/* On paper only the WhatsApp entry needs its label; the others are self-describing URLs. */
+.contacts__label { display: none; }
+.contacts__item--labeled .contacts__label { display: inline; font-size: 8.9pt; margin-right: 4pt; }
+.contacts a { color: var(--text); }
+
+/* --- Blocks --------------------------------------------------------------- */
+.block { margin-top: 12pt; }
+.block__title {
+  margin-bottom: 6pt;
+  font-size: 9pt;
+  letter-spacing: .12em;
+}
+.block__title::after { background: #cfd4dc; }
+
+.summary { max-width: none; font-size: 9.8pt; line-height: 1.5; }
+
+/* Experience */
+.role { padding: 0 0 8pt; break-inside: avoid; }
+.role + .role { padding-top: 8pt; }
+.role__title { font-size: 10.8pt; }
+.role__date,
+.role__org { font-size: 9pt; }
+.role__points { margin-top: 4pt; gap: 2pt; }
+.role__points li { padding-left: 11pt; }
+.role__points li::before { width: 5pt; height: 1.2pt; margin: 0 6pt 0 -11pt; }
+.role__stack { margin-top: 4pt; font-size: 8.8pt; }
+.role__stack span { font-size: 7.6pt; }
+
+/* Skills: one line per group, "Group: a, b, c" */
+.skills { gap: 3pt; }
+.skills__group { display: flex; gap: 6pt; }
+.skills dt {
+  flex: none;
+  width: 118pt;
+  margin: 0;
+  font-size: 9.4pt;
+}
+.tags { display: block; font-size: 0; }
+.tags li {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-size: 9.4pt;
+  line-height: inherit;
+}
+.tags li:not(:last-child)::after { content: ", "; }
+
+/* Awards */
+.awards { gap: 3pt; }
+.awards li {
+  grid-template-columns: auto 1fr auto;
+  font-size: 9.4pt;
+}
+.awards__org { grid-column: 2; grid-row: 1; }
+.awards__org::before { content: "— "; }
+.awards__year { grid-column: 3; }
+.awards__note { margin-top: 0; font-size: 9pt; }
+
+/* Education */
+.entry__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12pt;
+}
+.entry__title { font-size: 9.8pt; }
+.entry__date,
+.entry__sub,
+.entry__note { font-size: 9.2pt; }
+.entry__sub { margin-top: 0; }
+
+/* Writing: the intro line alone points to Medium. */
+.writing__intro { font-size: 9.4pt; }
+
+a { text-decoration: none; }
+h2, h3 { break-after: avoid; }
+
+/* Short sections move to the next page whole rather than splitting. */
+.block--skills,
+.block--awards,
+.block--education,
+.block--writing { break-inside: avoid; }

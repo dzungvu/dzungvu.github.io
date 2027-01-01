@@ -8,18 +8,16 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* --- Experience figures -------------------------------------------------
-     Derived from start dates so the page never goes stale, matching the
-     calculations used on the classic site. */
+     Years since a "YYYY-MM" start, rounded down to the half year, so the page
+     never needs editing. /cv/ reads the same attribute but shows whole years.
+     The markup carries today's value, so it is right with scripting off. */
   function updateYears() {
-    var now = new Date().getFullYear();
-    var values = {
-      total: now - 2017.5,
-      android: (now - 2019) + 0.5,
-      lead: (now - 2022) + 0.5
-    };
-    document.querySelectorAll('[data-years]').forEach(function (el) {
-      var value = values[el.dataset.years];
-      if (value !== undefined) el.textContent = value;
+    var now = new Date();
+    document.querySelectorAll('[data-since]').forEach(function (el) {
+      var parts = el.dataset.since.split('-');
+      var months = (now.getFullYear() - +parts[0]) * 12 + (now.getMonth() + 1 - +parts[1]);
+      var years = Math.floor(months / 6) / 2;
+      el.textContent = years % 1 ? years.toFixed(1) : String(years);
     });
   }
 

@@ -18,7 +18,10 @@ window.VI = {
   'nav.contact': 'Liên hệ',
   'nav.webcv': 'CV web',
   'nav.cta': 'Liên hệ ngay',
-  'nav.menu': 'Mở menu',
+  'nav.menuOpen': 'Mở menu',
+  'nav.menuClose': 'Đóng menu',
+  'toast.copied': 'Đã chép',
+  'toast.copyFailed': 'Chép không được —',
 
   'hero.hello': 'Xin chào, tôi là',
   'hero.role': 'Lập trình viên Android',

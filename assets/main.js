@@ -12,6 +12,13 @@
      English wording is kept on first use, so switching back needs no second
      dictionary. Year spans are rewritten afterwards, because two of the
      translated lines contain them. */
+  /* Strings that JS writes after load (menu label, toasts) cannot be marked up
+     with data-i18n, so they look their translation up here instead. */
+  function t(key, en) {
+    var vi = document.documentElement.lang === 'vi';
+    return vi && window.VI && window.VI[key] !== undefined ? window.VI[key] : en;
+  }
+
   function initLanguage() {
     var toggle = document.getElementById('lang-toggle');
     var dict = window.VI;
@@ -46,6 +53,7 @@
       toggle.setAttribute('aria-label', vi ? 'Switch to English' : 'Chuyển sang tiếng Việt');
       toggle.dataset.lang = vi ? 'vi' : 'en';
       updateYears();
+      document.dispatchEvent(new CustomEvent('languagechanged'));
     }
 
     apply(localStorage.getItem('lang') === 'vi' ? 'vi' : 'en');
@@ -115,17 +123,25 @@
     var links = document.getElementById('nav-links');
     if (!toggle || !links) return;
 
+    function label() {
+      var open = links.classList.contains('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label',
+        open ? t('nav.menuClose', 'Close menu') : t('nav.menuOpen', 'Open menu'));
+    }
+
     function close() {
       links.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open menu');
+      label();
     }
 
     toggle.addEventListener('click', function () {
-      var open = links.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      links.classList.toggle('is-open');
+      label();
     });
+
+    // The label is owned here, so it must be rewritten when the language flips.
+    document.addEventListener('languagechanged', label);
 
     links.addEventListener('click', function (event) {
       if (event.target.closest('a')) close();
@@ -284,12 +300,12 @@
       button.addEventListener('click', function () {
         var text = button.dataset.copy;
         if (!navigator.clipboard) {
-          toast('Copy failed — ' + text);
+          toast(t('toast.copyFailed', 'Copy failed —') + ' ' + text);
           return;
         }
         navigator.clipboard.writeText(text).then(
-          function () { toast('Copied ' + text); track('copy_email', text); },
-          function () { toast('Copy failed — ' + text); }
+          function () { toast(t('toast.copied', 'Copied') + ' ' + text); track('copy_email', text); },
+          function () { toast(t('toast.copyFailed', 'Copy failed —') + ' ' + text); }
         );
       });
     });

@@ -70,7 +70,7 @@
   --space-11: 192px;
   --space-12: 256px;
   --space-gutter: clamp(16px, 4vw, 40px);     /* page side padding */
-  --space-section: clamp(96px, 12vw, 176px);  /* vertical rhythm between sections */
+  --space-section: clamp(72px, 9vw, 132px);  /* vertical rhythm between sections */
 
   /* ---- Typography -------------------------------------------------------- */
   --font-family-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;

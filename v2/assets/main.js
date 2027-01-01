@@ -1,10 +1,11 @@
 /**
- * Portfolio v3 — navigation, scroll behaviour, project filter and small conveniences.
+ * Portfolio v2 — theme, navigation, scroll behaviour and small conveniences.
  * No dependencies; every feature degrades gracefully if its element is absent.
  */
 (function () {
   'use strict';
 
+  var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* --- Experience figures -------------------------------------------------
@@ -23,41 +24,17 @@
     });
   }
 
-  /* --- Count-up for headline numbers --------------------------------------
-     Reads the final value already in the markup (after updateYears), so the
-     number is correct with scripting off or motion reduced. */
-  function initCountUp() {
-    var items = document.querySelectorAll('[data-count]');
-    if (reduceMotion || !('IntersectionObserver' in window) || !window.innerHeight) return;
+  /* --- Theme -------------------------------------------------------------- */
+  function initTheme() {
+    var toggle = document.getElementById('theme-toggle');
+    if (!toggle) return;
 
-    var duration = parseFloat(getComputedStyle(document.documentElement)
-      .getPropertyValue('--duration-count')) || 1400;
-
-    function run(el) {
-      var target = parseFloat(el.textContent);
-      if (isNaN(target)) return;
-      var decimals = (el.textContent.split('.')[1] || '').length;
-      var start = null;
-
-      function frame(time) {
-        if (start === null) start = time;
-        var progress = Math.min((time - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = (target * eased).toFixed(decimals);
-        if (progress < 1) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        run(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.6 });
-
-    items.forEach(function (el) { observer.observe(el); });
+    toggle.addEventListener('click', function () {
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+      track('theme_change', next);
+    });
   }
 
   /* --- Mobile menu -------------------------------------------------------- */
@@ -69,13 +46,11 @@
     function close() {
       links.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open menu');
     }
 
     toggle.addEventListener('click', function () {
       var open = links.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
 
     links.addEventListener('click', function (event) {
@@ -83,10 +58,7 @@
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && links.classList.contains('is-open')) {
-        close();
-        toggle.focus();
-      }
+      if (event.key === 'Escape') close();
     });
   }
 
@@ -94,7 +66,8 @@
   function initScroll() {
     var nav = document.getElementById('nav');
     var toTop = document.getElementById('to-top');
-    var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
+    // Only in-page links take part in scroll-spy; page links such as "cv/" do not.
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a[href^="#"]'));
     var sections = links
       .map(function (link) { return document.querySelector(link.getAttribute('href')); })
       .filter(Boolean);
@@ -146,38 +119,8 @@
 
     items.forEach(function (el, index) {
       // Stagger siblings slightly so grids cascade instead of popping at once.
-      el.style.transitionDelay = (index % 4) * 80 + 'ms';
+      el.style.transitionDelay = (index % 4) * 60 + 'ms';
       observer.observe(el);
-    });
-  }
-
-  /* --- Project filter ----------------------------------------------------- */
-  function initFilter() {
-    var buttons = document.querySelectorAll('[data-filter]');
-    var projects = document.querySelectorAll('.project[data-category]');
-    var status = document.getElementById('filter-status');
-    if (!buttons.length || !projects.length) return;
-
-    buttons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        var filter = button.dataset.filter;
-        var shown = 0;
-
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
-        projects.forEach(function (project) {
-          var match = filter === 'all' || project.dataset.category === filter;
-          project.hidden = !match;
-          if (match) {
-            shown += 1;
-            // Cards revealed by the filter skip the scroll reveal.
-            project.classList.add('is-visible');
-            project.style.transitionDelay = '';
-          }
-        });
-
-        if (status) status.textContent = 'Showing ' + shown + (shown === 1 ? ' project' : ' projects');
-        track('filter_projects', filter);
-      });
     });
   }
 
@@ -208,8 +151,8 @@
 
     document.querySelectorAll('[data-lightbox]').forEach(function (trigger) {
       trigger.addEventListener('click', function () {
-        open(trigger.dataset.lightbox, trigger.dataset.alt || trigger.getAttribute('aria-label'));
-        track('open_lightbox', trigger.dataset.lightbox);
+        var inner = trigger.querySelector('img');
+        open(trigger.dataset.lightbox, inner ? inner.alt : trigger.getAttribute('aria-label'));
       });
     });
 
@@ -218,13 +161,7 @@
       if (event.target === box) hide();
     });
     document.addEventListener('keydown', function (event) {
-      if (box.hidden) return;
-      if (event.key === 'Escape') hide();
-      // The close button is the dialog's only control, so Tab stays on it.
-      if (event.key === 'Tab' && close) {
-        event.preventDefault();
-        close.focus();
-      }
+      if (event.key === 'Escape' && !box.hidden) hide();
     });
   }
 
@@ -258,7 +195,7 @@
   /* --- Analytics ---------------------------------------------------------- */
   function track(action, label) {
     if (typeof window.gtag !== 'function') return;
-    window.gtag('event', action, { event_category: 'v3', event_label: label });
+    window.gtag('event', action, { event_category: 'v2', event_label: label });
   }
 
   function initTracking() {
@@ -268,9 +205,8 @@
       });
     });
 
-    document.querySelectorAll('[data-cv]').forEach(function (link) {
-      link.addEventListener('click', function () { track('download', 'cv'); });
-    });
+    var cv = document.getElementById('cv-download');
+    if (cv) cv.addEventListener('click', function () { track('download', 'cv'); });
   }
 
   /* --- Boot --------------------------------------------------------------- */
@@ -279,11 +215,10 @@
     if (year) year.textContent = new Date().getFullYear();
 
     updateYears();
-    initCountUp();
+    initTheme();
     initMenu();
     initScroll();
     initReveal();
-    initFilter();
     initLightbox();
     initCopy();
     initTracking();

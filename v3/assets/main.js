@@ -1,0 +1,297 @@
+/**
+ * Portfolio v3 — navigation, scroll behaviour, project filter and small conveniences.
+ * No dependencies; every feature degrades gracefully if its element is absent.
+ */
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- Experience figures -------------------------------------------------
+     Derived from start dates so the page never goes stale, matching the
+     calculations used on the classic site. */
+  function updateYears() {
+    var now = new Date().getFullYear();
+    var values = {
+      total: now - 2017.5,
+      android: (now - 2019) + 0.5,
+      lead: (now - 2022) + 0.5
+    };
+    document.querySelectorAll('[data-years]').forEach(function (el) {
+      var value = values[el.dataset.years];
+      if (value !== undefined) el.textContent = value;
+    });
+  }
+
+  /* --- Count-up for headline numbers --------------------------------------
+     Reads the final value already in the markup (after updateYears), so the
+     number is correct with scripting off or motion reduced. */
+  function initCountUp() {
+    var items = document.querySelectorAll('[data-count]');
+    if (reduceMotion || !('IntersectionObserver' in window) || !window.innerHeight) return;
+
+    var duration = parseFloat(getComputedStyle(document.documentElement)
+      .getPropertyValue('--duration-count')) || 1400;
+
+    function run(el) {
+      var target = parseFloat(el.textContent);
+      if (isNaN(target)) return;
+      var decimals = (el.textContent.split('.')[1] || '').length;
+      var start = null;
+
+      function frame(time) {
+        if (start === null) start = time;
+        var progress = Math.min((time - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        run(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.6 });
+
+    items.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* --- Mobile menu -------------------------------------------------------- */
+  function initMenu() {
+    var toggle = document.getElementById('nav-toggle');
+    var links = document.getElementById('nav-links');
+    if (!toggle || !links) return;
+
+    function close() {
+      links.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+    }
+
+    toggle.addEventListener('click', function () {
+      var open = links.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+
+    links.addEventListener('click', function (event) {
+      if (event.target.closest('a')) close();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && links.classList.contains('is-open')) {
+        close();
+        toggle.focus();
+      }
+    });
+  }
+
+  /* --- Sticky header, active section, back-to-top ------------------------- */
+  function initScroll() {
+    var nav = document.getElementById('nav');
+    var toTop = document.getElementById('to-top');
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a'));
+    var sections = links
+      .map(function (link) { return document.querySelector(link.getAttribute('href')); })
+      .filter(Boolean);
+
+    function onScroll() {
+      var y = window.scrollY;
+      if (nav) nav.classList.toggle('is-stuck', y > 8);
+      if (toTop) toTop.classList.toggle('is-shown', y > 600);
+
+      // The section whose top has most recently passed the header wins.
+      var activeIndex = -1;
+      sections.forEach(function (section, index) {
+        if (section.getBoundingClientRect().top <= 120) activeIndex = index;
+      });
+      links.forEach(function (link, index) {
+        link.classList.toggle('is-active', index === activeIndex);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (toTop) {
+      toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    }
+  }
+
+  /* --- Reveal on scroll --------------------------------------------------- */
+  function initReveal() {
+    var items = document.querySelectorAll('.reveal');
+
+    // Show everything outright when the animation can't be trusted to run:
+    // no observer support, a reduced-motion preference, or a viewport with no
+    // height (embedded frames), where nothing would ever intersect.
+    if (!('IntersectionObserver' in window) || reduceMotion || !window.innerHeight) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    items.forEach(function (el, index) {
+      // Stagger siblings slightly so grids cascade instead of popping at once.
+      el.style.transitionDelay = (index % 4) * 80 + 'ms';
+      observer.observe(el);
+    });
+  }
+
+  /* --- Project filter ----------------------------------------------------- */
+  function initFilter() {
+    var buttons = document.querySelectorAll('[data-filter]');
+    var projects = document.querySelectorAll('.project[data-category]');
+    var status = document.getElementById('filter-status');
+    if (!buttons.length || !projects.length) return;
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var filter = button.dataset.filter;
+        var shown = 0;
+
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+        projects.forEach(function (project) {
+          var match = filter === 'all' || project.dataset.category === filter;
+          project.hidden = !match;
+          if (match) {
+            shown += 1;
+            // Cards revealed by the filter skip the scroll reveal.
+            project.classList.add('is-visible');
+            project.style.transitionDelay = '';
+          }
+        });
+
+        if (status) status.textContent = 'Showing ' + shown + (shown === 1 ? ' project' : ' projects');
+        track('filter_projects', filter);
+      });
+    });
+  }
+
+  /* --- Lightbox ----------------------------------------------------------- */
+  function initLightbox() {
+    var box = document.getElementById('lightbox');
+    var img = document.getElementById('lightbox-img');
+    var close = document.getElementById('lightbox-close');
+    if (!box || !img) return;
+
+    var lastFocused = null;
+
+    function open(src, alt) {
+      lastFocused = document.activeElement;
+      img.src = src;
+      img.alt = alt || '';
+      box.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (close) close.focus();
+    }
+
+    function hide() {
+      box.hidden = true;
+      img.src = '';
+      document.body.style.overflow = '';
+      if (lastFocused) lastFocused.focus();
+    }
+
+    document.querySelectorAll('[data-lightbox]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        open(trigger.dataset.lightbox, trigger.dataset.alt || trigger.getAttribute('aria-label'));
+        track('open_lightbox', trigger.dataset.lightbox);
+      });
+    });
+
+    if (close) close.addEventListener('click', hide);
+    box.addEventListener('click', function (event) {
+      if (event.target === box) hide();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (box.hidden) return;
+      if (event.key === 'Escape') hide();
+      // The close button is the dialog's only control, so Tab stays on it.
+      if (event.key === 'Tab' && close) {
+        event.preventDefault();
+        close.focus();
+      }
+    });
+  }
+
+  /* --- Copy to clipboard -------------------------------------------------- */
+  function initCopy() {
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var text = button.dataset.copy;
+        if (!navigator.clipboard) {
+          toast('Copy failed — ' + text);
+          return;
+        }
+        navigator.clipboard.writeText(text).then(
+          function () { toast('Copied ' + text); track('copy_email', text); },
+          function () { toast('Copy failed — ' + text); }
+        );
+      });
+    });
+  }
+
+  var toastTimer;
+  function toast(message) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-shown'); }, 2400);
+  }
+
+  /* --- Analytics ---------------------------------------------------------- */
+  function track(action, label) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', action, { event_category: 'v3', event_label: label });
+  }
+
+  function initTracking() {
+    document.querySelectorAll('.nav__links a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        track('nav_click', link.getAttribute('href').replace('#', ''));
+      });
+    });
+
+    document.querySelectorAll('[data-cv]').forEach(function (link) {
+      link.addEventListener('click', function () { track('download', 'cv'); });
+    });
+  }
+
+  /* --- Boot --------------------------------------------------------------- */
+  function init() {
+    var year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    updateYears();
+    initCountUp();
+    initMenu();
+    initScroll();
+    initReveal();
+    initFilter();
+    initLightbox();
+    initCopy();
+    initTracking();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

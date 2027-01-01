@@ -37,11 +37,8 @@
   margin-bottom: var(--space-4);
   user-select: none;
 }
-/* Wider screens pull the name up so it overlaps the faded foot of the word;
-   on phones the word is too small for the overlap to stay readable. */
-@media (min-width: 780px) {
-  .hero__giant { margin-bottom: -.2em; }
-}
+/* The word sits clear of the name at every width: it used to be pulled up by
+   -.2em, which at 1440px buried "Hello, I'm" 72px inside solid letterforms. */
 
 .hero__grid { position: relative; display: grid; gap: var(--space-8); }
 

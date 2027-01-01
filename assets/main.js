@@ -7,6 +7,57 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* --- Language ------------------------------------------------------------
+     English is what the markup carries; Vietnamese comes from window.VI. The
+     English wording is kept on first use, so switching back needs no second
+     dictionary. Year spans are rewritten afterwards, because two of the
+     translated lines contain them. */
+  function initLanguage() {
+    var toggle = document.getElementById('lang-toggle');
+    var dict = window.VI;
+    if (!toggle || !dict) return;
+
+    var html = dict.vi_html || {};
+
+    function apply(lang) {
+      var vi = lang === 'vi';
+      /* Whole-markup lines go first: they rebuild their children, so the
+         per-string pass below then sees fresh nodes and records the right
+         English baseline for each. */
+      document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+        var key = el.dataset.i18nHtml;
+        if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+        el.innerHTML = vi && html[key] !== undefined ? html[key] : el.dataset.en;
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var key = el.dataset.i18n;
+        if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+        if (vi && dict[key] !== undefined) el.innerHTML = dict[key];
+        else el.innerHTML = el.dataset.en;
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+        var key = el.dataset.i18nAria;
+        if (el.dataset.enAria === undefined) el.dataset.enAria = el.getAttribute('aria-label') || '';
+        el.setAttribute('aria-label', vi && dict[key] !== undefined ? dict[key] : el.dataset.enAria);
+      });
+
+      document.documentElement.lang = vi ? 'vi' : 'en';
+      toggle.setAttribute('aria-label', vi ? 'Switch to English' : 'Chuyển sang tiếng Việt');
+      toggle.dataset.lang = vi ? 'vi' : 'en';
+      updateYears();
+    }
+
+    apply(localStorage.getItem('lang') === 'vi' ? 'vi' : 'en');
+
+    toggle.addEventListener('click', function () {
+      var next = document.documentElement.lang === 'vi' ? 'en' : 'vi';
+      localStorage.setItem('lang', next);
+      apply(next);
+      track('lang_switch', next);
+    });
+  }
+
   /* --- Experience figures -------------------------------------------------
      Years since a "YYYY-MM" start, rounded down to the half year, so the page
      never needs editing. /cv/ reads the same attribute but shows whole years.
@@ -278,6 +329,7 @@
     if (year) year.textContent = new Date().getFullYear();
 
     updateYears();
+    initLanguage();
     initCountUp();
     initMenu();
     initScroll();

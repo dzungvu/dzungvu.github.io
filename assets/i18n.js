@@ -78,6 +78,8 @@ window.VI = {
   'ai.h1': 'Từ câu lệnh.',
   'ai.h2': 'Tới Play Store.',
   'ai.p': 'Thành thạo các công cụ như Claude và Codex. Có kinh nghiệm với Model Context Protocol (MCP), tự xây dựng custom skills, và làm việc với các AI agent như OpenClaw và Hermes.',
+  'ai.t.skills': 'tự xây dựng, in-house',
+  'ai.t.award': 'GenAI Hackathon — giải Nhì, 2024',
   'ai.link': 'Đọc thêm: OpenClaw với web search nội bộ miễn phí',
 
   'label.awards': '05 / Giải thưởng',

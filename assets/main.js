@@ -49,6 +49,14 @@
         el.setAttribute('aria-label', vi && dict[key] !== undefined ? dict[key] : el.dataset.enAria);
       });
 
+      /* data-alt feeds the lightbox's alt text when a certificate is opened,
+         so it has to follow the language like any other visible string. */
+      document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+        var key = el.dataset.i18nAlt;
+        if (el.dataset.enAlt === undefined) el.dataset.enAlt = el.dataset.alt || '';
+        el.dataset.alt = vi && dict[key] !== undefined ? dict[key] : el.dataset.enAlt;
+      });
+
       document.documentElement.lang = vi ? 'vi' : 'en';
       toggle.setAttribute('aria-label', vi ? 'Switch to English' : 'Chuyển sang tiếng Việt');
       toggle.dataset.lang = vi ? 'vi' : 'en';
@@ -217,36 +225,6 @@
     });
   }
 
-  /* --- Project filter ----------------------------------------------------- */
-  function initFilter() {
-    var buttons = document.querySelectorAll('[data-filter]');
-    var projects = document.querySelectorAll('.project[data-category]');
-    var status = document.getElementById('filter-status');
-    if (!buttons.length || !projects.length) return;
-
-    buttons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        var filter = button.dataset.filter;
-        var shown = 0;
-
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
-        projects.forEach(function (project) {
-          var match = filter === 'all' || project.dataset.category === filter;
-          project.hidden = !match;
-          if (match) {
-            shown += 1;
-            // Cards revealed by the filter skip the scroll reveal.
-            project.classList.add('is-visible');
-            project.style.transitionDelay = '';
-          }
-        });
-
-        if (status) status.textContent = 'Showing ' + shown + (shown === 1 ? ' project' : ' projects');
-        track('filter_projects', filter);
-      });
-    });
-  }
-
   /* --- Lightbox ----------------------------------------------------------- */
   function initLightbox() {
     var box = document.getElementById('lightbox');
@@ -350,7 +328,6 @@
     initMenu();
     initScroll();
     initReveal();
-    initFilter();
     initLightbox();
     initCopy();
     initTracking();

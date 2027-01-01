@@ -681,3 +681,37 @@ a.contact__value:hover { color: var(--color-text-accent); }
   .project, .project:hover, .project__word { transform: none; }
   .status__dot { animation: none; }
 }
+
+/* ==========================================================================
+   Phone: a shorter read
+   The page is a CV first, so on a phone it drops decoration that the desktop
+   layout can afford. Nothing here removes information — the project posters
+   repeat the card title, and the pull quote repeats a line from About.
+   ========================================================================== */
+@media (max-width: 779px) {
+  .section { padding: var(--space-7) 0; }
+
+  /* The poster only restates the project name set below it. */
+  .project__poster { display: none; }
+
+  /* The quote repeats the closing line of the About copy. */
+  .quote { display: none; }
+
+  /* Hero: the bottom gap was sized for a desktop-scale giant word. */
+  .hero { padding-bottom: var(--space-7); }
+
+  /* The laurel counter is a flourish; the list beside it carries the facts. */
+  .counter { display: none; }
+
+  /* Tighter rhythm inside the timeline and between section heads. */
+  .timeline { gap: var(--space-5); }
+  .timeline__item { padding-bottom: var(--space-6); }
+  .section__head { gap: var(--space-4); }
+
+  /* Education sits under the awards list rather than a screen below it. */
+  .edu { margin-top: var(--space-7); }
+
+  /* "Ship it." is a display flourish; the profile links under it stay. */
+  .ship__title { display: none; }
+  .hero__grid { gap: var(--space-6); }
+}
